@@ -1,0 +1,143 @@
+{
+  "name": "chat Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ca08b45b-c0b9-46e2-a464-b847e9c47817",
+      "name": "When chat message received",
+      "webhookId": "93a456ba-03d1-453c-a99d-c20bfd494577"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        32
+      ],
+      "id": "138e757f-292f-484e-8cf6-bfb52ff3ba3c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        240
+      ],
+      "id": "3e7cdfc9-226e-49cc-bd7d-0a652f81b960",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-serpapi.serpApiTool",
+      "typeVersion": 1,
+      "position": [
+        368,
+        240
+      ],
+      "id": "a0ebc839-6347-46bd-a101-420f33db8332",
+      "name": "Google search in SerpApi",
+      "credentials": {
+        "serpApi": {
+          "id": "TSJgajRPflcbkTVb",
+          "name": "SerpApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        240
+      ],
+      "id": "f6fff96e-a7aa-4495-a83a-7fc4eaf92f48",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sySgweRG7J7yYstO",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google search in SerpApi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2aed8354-fdd0-4e2a-9cd2-33785af0f0c4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7b551b24616afa904601ff5b1a8c04a47e71f7659a7c70cd40d1e8d28855556"
+  },
+  "nodeGroups": [],
+  "id": "KAAF1gOAHU0RKVie",
+  "tags": []
+}
